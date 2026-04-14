@@ -1,0 +1,180 @@
+/* --- الإعدادات العامة والخلفية --- */
+body {
+    margin: 0;
+    padding: 0;
+    background: #f8f9fa; /* خلفية رمادية فاتحة جداً واحترافية */
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden;
+}
+
+.container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* --- تصميم الظرف (Simple Color Design) --- */
+.envelope-wrapper {
+    cursor: pointer;
+    text-align: center;
+    transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55), opacity 0.5s ease;
+    z-index: 10;
+}
+
+.envelope {
+    position: relative;
+    width: 280px;
+    height: 180px;
+    background-color: #e74c3c; /* أحمر مسطح بسيط */
+    border-radius: 4px;
+    box-shadow: 0 8px 24px rgba(231, 76, 60, 0.2);
+}
+
+.flap {
+    position: absolute;
+    top: 0; left: 0;
+    border-left: 140px solid transparent;
+    border-right: 140px solid transparent;
+    border-top: 110px solid #c0392b; /* درجة أحمر أغمق للغطاء */
+    transform-origin: top;
+    transition: transform 0.5s ease;
+    z-index: 3;
+}
+
+.front {
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 0;
+    border-left: 140px solid #e74c3c;
+    border-right: 140px solid #e74c3c;
+    border-bottom: 90px solid #d44231;
+    z-index: 4;
+}
+
+.instruction {
+    margin-top: 25px;
+    color: #7f8c8d;
+    font-size: 1rem;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; } 
+    50% { opacity: 0.4; }
+}
+
+/* أنيميشن اختفاء الظرف (ينزل لأسفل ويختفي) */
+.exit-animation {
+    transform: translateY(100vh) scale(0.8);
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* --- تصميم البطاقة (Card) --- */
+.celebration-area {
+    position: absolute;
+    text-align: center;
+    width: 90%;
+    max-width: 450px;
+    z-index: 5;
+}
+
+.hidden { 
+    display: none; 
+}
+
+.card {
+    position: relative;
+    background: white;
+    padding: 40px 30px;
+    border-radius: 12px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+    animation: slideUpFade 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    border-top: 5px solid #e74c3c; /* لمسة بسيطة تربط البطاقة بالظرف */
+}
+
+@keyframes slideUpFade {
+    0% { transform: translateY(50px) scale(0.9); opacity: 0; }
+    100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+/* الكعكة والنصوص */
+.cake-header img { 
+    width: 100px; 
+    margin-bottom: 10px; 
+}
+
+.card h1 {
+    color: #2c3e50;
+    font-size: 1.6rem;
+    margin-bottom: 15px;
+}
+
+.message {
+    color: #555;
+    line-height: 1.8;
+    font-size: 1.1rem;
+    margin-bottom: 25px;
+}
+
+.footer {
+    color: #e74c3c;
+    font-size: 1.1rem;
+}
+
+/* معالجة الـ GIF وإخفاء خلفيتها البيضاء */
+.corner-gif {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 60px;
+    mix-blend-mode: multiply; /* هذا السطر يخفي الخلفية البيضاء تماماً */
+    opacity: 0.8;
+    pointer-events: none;
+}
+
+/* --- تصميم بارتكلز الانفجار (Party Popper) --- */
+.popper-particle {
+    position: absolute;
+    width: 8px;
+    height: 15px;
+    border-radius: 2px;
+    z-index: 100;
+    pointer-events: none;
+    transition: all 1s ease-out;
+}
+
+/* --- تصميم البلالين (Simple/Flat) --- */
+.balloon {
+    position: absolute;
+    bottom: -120px;
+    border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+    opacity: 0.9;
+    z-index: 1;
+    animation: floatUp linear forwards;
+}
+
+/* خيط البالونة */
+.balloon::after {
+    content: "";
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 20px;
+    background-color: rgba(0,0,0,0.2);
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-60vh) rotate(5deg); }
+    100% { transform: translateY(-120vh) rotate(-5deg); }
+}
